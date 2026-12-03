@@ -1,0 +1,15 @@
+.git
+log/*
+tmp/*
+public/uploads
+public/submissions
+public/badges
+public/users
+public/coverage
+node_modules
+spec
+.github
+docker/staging
+docs
+.rspec
+.rubocop.yml

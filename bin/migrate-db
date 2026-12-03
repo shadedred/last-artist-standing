@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Copy the production database from the old host to the new Postgres, then
+# compare row counts table by table. Needs only Docker (uses postgres:19 tools,
+# which can dump any older server version).
+#
+#   OLD_DATABASE_URL=postgres://...old...?sslmode=require \
+#   NEW_DATABASE_URL=postgres://...new... \
+#   bin/migrate-db
+#
+# Put the old site in maintenance / stop writes first, or rows written after
+# the dump are lost. NEW_DATABASE_URL must point at an empty database.
+set -euo pipefail
+: "${OLD_DATABASE_URL:?set OLD_DATABASE_URL}"
+: "${NEW_DATABASE_URL:?set NEW_DATABASE_URL}"
+
+docker run --rm -i ${DOCKER_NETWORK:+--network "$DOCKER_NETWORK"} -e OLD_DATABASE_URL -e NEW_DATABASE_URL postgres:19 bash -euo pipefail -s <<'SH'
+echo "Dumping old database..."
+pg_dump -Fc --no-owner --no-acl -f /tmp/dad.dump "$OLD_DATABASE_URL"
+
+echo "Restoring into new database..."
+# Hosted Postgres (e.g. Heroku) dumps can carry harmless extension/comment
+# errors, so don't stop on them; the row-count check below is the real test.
+pg_restore --no-owner --no-acl -d "$NEW_DATABASE_URL" /tmp/dad.dump || true
+
+echo "Comparing row counts..."
+tables=$(psql -At "$OLD_DATABASE_URL" -c \
+  "select tablename from pg_tables where schemaname = 'public' order by 1")
+status=0
+for t in $tables; do
+  old=$(psql -At "$OLD_DATABASE_URL" -c "select count(*) from \"$t\"")
+  new=$(psql -At "$NEW_DATABASE_URL" -c "select count(*) from \"$t\"" 2>/dev/null || echo missing)
+  mark=ok; [ "$old" = "$new" ] || { mark=MISMATCH; status=1; }
+  printf '%-30s %10s %10s  %s\n' "$t" "$old" "$new" "$mark"
+done
+
+[ $status -eq 0 ] && echo "Database copied: all row counts match." || echo "ROW COUNTS DIFFER - do not cut over."
+exit $status
+SH

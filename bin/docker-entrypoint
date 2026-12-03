@@ -1,0 +1,8 @@
+#!/bin/bash -e
+# Runs pending migrations before starting the web server. Safe to run on every
+# boot: schema migrations are idempotent and there are none pending for the
+# Rails 8 upgrade itself.
+if [ "${*}" == "bundle exec puma -C config/puma.rb" ] && [ "${SKIP_DB_PREPARE}" != "1" ]; then
+  ./bin/rails db:prepare
+fi
+exec "${@}"
