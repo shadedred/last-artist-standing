@@ -28,6 +28,8 @@ class PasswordResetsController < ApplicationController
       @user.errors.add(:password, "can't be empty")
       render 'edit'
     elsif @user.update(user_params)
+      # Reset links are single-use.
+      @user.update_retain_password(reset_digest: nil, reset_sent_at: nil)
       log_in @user
       flash[:success] = 'Password has been reset.'
       redirect_to @user

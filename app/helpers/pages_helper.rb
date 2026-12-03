@@ -60,9 +60,10 @@ module PagesHelper
     dad_participation = Participation.find_by(active: true, challenge_id: 1, user_id: user_id)
     return [NO_STREAK, 0] if dad_participation.blank?
 
-    dad_entries = ChallengeEntry.where("challenge_id = 1 AND user_id = #{user_id} AND \
-                                        created_at >= :last_date AND created_at < :next_date",
-                                       { last_date: dad_participation.last_submission_date,
+    dad_entries = ChallengeEntry.where('challenge_id = 1 AND user_id = :user_id AND ' \
+                                       'created_at >= :last_date AND created_at < :next_date',
+                                       { user_id: user_id,
+                                         last_date: dad_participation.last_submission_date,
                                          next_date: dad_participation.next_submission_date })
     return [SUBMITTED, days_to_deadline(dad_participation)] if dad_entries.count.positive?
 

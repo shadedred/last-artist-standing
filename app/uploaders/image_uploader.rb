@@ -3,19 +3,40 @@
 class ImageUploader < CarrierWave::Uploader::Base
   include CarrierWave::MiniMagick
 
+  # Reject anything whose bytes aren't actually an image, whatever its name says
+  # (the content-type allowlist alone falls back to the file extension).
+  before :cache, :verify_image_signature!
+
   process resize_to_limit: [3000, 3000], if: :requires_resize?
   process :strip_exif
+
+  # Only real images may be uploaded: the extension must be one of these AND the
+  # file's detected type (from its content, not its name) must be an image type.
+  # APNGs are supported as PNGs; .jfif/.jpe/.pjpeg/.pjp are JPEG aliases that
+  # Windows and some browsers save with. WebP and AVIF are modern formats every
+  # current browser can display. The content check below is what really decides.
+  def extension_allowlist
+    %w[apng png jpg jpeg jfif jpe pjpeg pjp gif webp avif]
+  end
+
+  def content_type_allowlist
+    %w[image/png image/apng image/jpeg image/gif image/webp image/avif]
+  end
+
+  def size_range
+    1..10.megabytes
+  end
 
   # Override the directory where uploaded files will be stored.
   def store_dir
     # FIXME: This sort of instanceof dispatch isn't good OO practice.
     case model
     when Submission
-      "submissions/#{model.user.name}/#{mounted_as}/#{model.id}"
+      "submissions/#{path_safe(model.user.name)}/#{mounted_as}/#{model.id}"
     when Badge
       "badges/#{model.id}/#{mounted_as}"
     when User
-      "users/#{model.name}/#{mounted_as}"
+      "users/#{path_safe(model.name)}/#{mounted_as}"
     end
     # FIXME: There should probably be error handling for an undefined case.
   end
@@ -33,6 +54,18 @@ class ImageUploader < CarrierWave::Uploader::Base
 
   protected
 
+  IMAGE_SIGNATURES = %w[image/png image/jpeg image/gif image/webp image/avif].freeze
+
+  def verify_image_signature!(new_file)
+    path = new_file&.path
+    detected = path && File.open(path, 'rb') { |io| Marcel::MimeType.for(io) }
+    return if IMAGE_SIGNATURES.include?(detected)
+
+    raise CarrierWave::IntegrityError, I18n.t('errors.messages.content_type_allowlist_error',
+                                              content_type: detected || 'unknown',
+                                              allowed_types: IMAGE_SIGNATURES.join(', '))
+  end
+
   def remove_animation
     manipulate!(&:collapse!)
   end
@@ -42,7 +75,8 @@ class ImageUploader < CarrierWave::Uploader::Base
     #   which should probably also be stripped.
     # FIXME: Is the content type really not filtered at all to allow these redundant media types?
     #   And if not, is there a better way to determine file type?
-    return unless content_type == 'image/jpeg' || content_type == 'image/jpg'
+    # PNG/GIF keep their existing behaviour (stripping would also drop colour profiles).
+    return unless %w[image/jpeg image/jpg image/webp image/avif].include?(content_type)
 
     manipulate! do |img|
       img.strip
@@ -54,7 +88,7 @@ class ImageUploader < CarrierWave::Uploader::Base
   def animated_gif?(file)
     animated = false
     # FIXME: This check should probably also apply to APNGs.
-    if content_type == 'image/gif' && file
+    if %w[image/gif image/webp].include?(content_type) && file
       examining_image = ::MiniMagick::Image.open(file.file)
       animated = true if examining_image.layers.count > 1
     end
@@ -76,14 +110,12 @@ class ImageUploader < CarrierWave::Uploader::Base
     false
   end
 
-  # Only these extensions are allowed to be uploaded.
-  # TODO: Does CarrierWave actually verify the contents of the file?
-  def extension_whitelist
-    # APNGs are supported as PNGs.
-    %w[apng jpg jpeg gif png]
-  end
-
-  def size_range
-    0..10.megabytes
+  # Usernames are used as a directory name. Neutralise `.`/`..` segments so a
+  # name like "../../x" can't escape the upload directory. Every other name maps
+  # to exactly the same path as before, so existing files keep resolving.
+  def path_safe(name)
+    name.to_s.split('/', -1).map do |segment|
+      %w[. ..].include?(segment) ? segment.tr('.', '_') : segment
+    end.join('/')
   end
 end

@@ -66,7 +66,8 @@ module SubmissionsHelper
       # approved (unless they made the submission)
       Submission.includes(:user)
                 .where(users: { marked_for_death: false }, submissions: { soft_deleted: false })
-                .where("submissions.approved = true OR (submissions.approved = false AND users.id = #{current_user&.id.to_i})")
+                .where('submissions.approved = true OR (submissions.approved = false AND users.id = ?)',
+                       current_user&.id.to_i)
     end
   end
 
@@ -76,19 +77,23 @@ module SubmissionsHelper
     return submissions unless Follower.where({ user: current_user&.id }).any?
 
     submissions
-      .joins("LEFT JOIN (SELECT * FROM followers where user_id = #{current_user&.id})" \
-             ' AS my_followers ON my_followers.following_id = submissions.user_id')
+      .joins(ActiveRecord::Base.sanitize_sql_array(
+               ['LEFT JOIN (SELECT * FROM followers WHERE user_id = ?) ' \
+                'AS my_followers ON my_followers.following_id = submissions.user_id', current_user.id]
+             ))
       .order('following_id DESC NULLS LAST')
   end
 
   def next_user_submission(submission)
     nsfw_level = current_user ? current_user.nsfw_level : 1
-    base_submissions.where("user_id = #{submission.user.id} AND submissions.id > #{submission.id} AND submissions.nsfw_level <= #{nsfw_level}").first
+    base_submissions.where('user_id = ? AND submissions.id > ? AND submissions.nsfw_level <= ?',
+                           submission.user.id, submission.id, nsfw_level).first
   end
 
   def prev_user_submission(submission)
     nsfw_level = current_user ? current_user.nsfw_level : 1
-    base_submissions.where("user_id = #{submission.user.id} AND submissions.id < #{submission.id} AND submissions.nsfw_level <= #{nsfw_level}").last
+    base_submissions.where('user_id = ? AND submissions.id < ? AND submissions.nsfw_level <= ?',
+                           submission.user.id, submission.id, nsfw_level).last
   end
 
   def next_submission(submission)

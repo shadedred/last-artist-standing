@@ -28,7 +28,7 @@ class ChallengesController < ApplicationController
   # GET
   def entries
     @entry_per_page = 25
-    @entries = base_submissions.includes(:challenge_entries).where("challenge_entries.challenge_id = #{@challenge.id}").order('challenge_entries.created_at DESC').paginate(
+    @entries = base_submissions.includes(:challenge_entries).where(challenge_entries: { challenge_id: @challenge.id }).order('challenge_entries.created_at DESC').paginate(
       page: params[:page], per_page: @entry_per_page
     )
   end
@@ -43,7 +43,7 @@ class ChallengesController < ApplicationController
     # You can't join or leave a challenge after the start date.
     if Date.current < @challenge.start_date
       if params[:join]
-        latest_ban = SiteBan.find_by("'#{Time.now.utc}' < expiration AND user_id = #{current_user.id}")
+        latest_ban = SiteBan.find_by('expiration > ? AND user_id = ?', Time.now.utc.to_date, current_user.id)
         unless latest_ban.nil?
           render '/pages/banned', locals: { ban: latest_ban }, status: :forbidden
         end

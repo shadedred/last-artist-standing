@@ -57,7 +57,7 @@ class XSiteAuthController < ApplicationController
     # (e.g. the user logged in elsewhere and it got reset).
     set_x_site_auth_code_cookie
 
-    redirect_to @return_to.to_s, status: :see_other
+    redirect_to @return_to.to_s, status: :see_other, allow_other_host: true
   end
 
   # Generate a signed JWT token that the user can use to prove who they are.
@@ -65,7 +65,7 @@ class XSiteAuthController < ApplicationController
     # Error codes are returned as plain text so that the client code can use them.
     # This page is intended to be accessed directly by a user.
     unless params[:code]
-      render plain: 'You need to submit a code to sign!', status: :unprocessable_entity
+      render plain: 'You need to submit a code to sign!', status: :unprocessable_content
       return
     end
 

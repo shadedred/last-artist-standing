@@ -84,7 +84,7 @@ namespace :dad_tasks do
           p_user.update_attribute(:current_streak, p.score)
           p_user.update_attribute(:longest_streak, p.score) if p.score > p_user.longest_streak
 
-          dad_badge_map = BadgeMap.where("required_score <= #{p.score} AND challenge_id = 1").order('required_score DESC').first
+          dad_badge_map = BadgeMap.where('required_score <= ? AND challenge_id = 1', p.score).order('required_score DESC').first
           if dad_badge_map.present?
             previous_award = Award.find_by({ user_id: p_user.id, badge_id: dad_badge_map.badge_id })
             if previous_award.blank?
@@ -158,7 +158,7 @@ namespace :dad_tasks do
         end
 
         if score_changed
-          badge_map = BadgeMap.where("required_score <= #{p.score} AND challenge_id = #{challenge.id}").order('required_score DESC').first
+          badge_map = BadgeMap.where('required_score <= ? AND challenge_id = ?', p.score, challenge.id).order('required_score DESC').first
           if badge_map.present?
             previous_award = Award.find_by({ user_id: p_user.id, badge_id: badge_map.badge_id })
             if previous_award.blank?
@@ -307,7 +307,7 @@ namespace :dad_tasks do
     participation.score = score
     participation.save
 
-    badge_map = BadgeMap.where("required_score <= #{participation.score} AND challenge_id = #{challenge.id}").order('required_score DESC').first
+    badge_map = BadgeMap.where('required_score <= ? AND challenge_id = ?', participation.score, challenge.id).order('required_score DESC').first
     if badge_map.present?
       previous_award = Award.find_by({ user_id: user.id, badge_id: badge_map.badge_id })
       if previous_award.blank?

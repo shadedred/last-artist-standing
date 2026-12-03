@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hardened ImageMagick policy for processing untrusted user uploads.
+  Installed over the distro default (/etc/ImageMagick-6/policy.xml) by the Dockerfiles.
+
+  - Only the raster formats the app accepts can be read or written; every other
+    coder (SVG, MVG, MSL, PS/PDF via Ghostscript, TEXT, URL/HTTP, EPHEMERAL, ...)
+    is disabled, which closes the "ImageTragick" family of exploits.
+  - Resource limits stop decompression bombs (tiny files that expand to huge
+    pixel buffers) from exhausting memory or disk.
+  - No delegates (external programs) and no indirect reads (@file).
+-->
+<policymap>
+  <!-- Resource limits -->
+  <policy domain="resource" name="memory" value="256MiB"/>
+  <policy domain="resource" name="map" value="512MiB"/>
+  <policy domain="resource" name="disk" value="1GiB"/>
+  <policy domain="resource" name="area" value="128MP"/>
+  <policy domain="resource" name="width" value="16KP"/>
+  <policy domain="resource" name="height" value="16KP"/>
+  <policy domain="resource" name="list-length" value="512"/>
+  <policy domain="resource" name="time" value="60"/>
+  <policy domain="resource" name="thread" value="2"/>
+
+  <!-- Deny everything, then allow only the formats the app accepts. -->
+  <policy domain="delegate" rights="none" pattern="*"/>
+  <policy domain="coder" rights="none" pattern="*"/>
+  <policy domain="coder" rights="read | write" pattern="{PNG,PNG8,PNG24,PNG32,PNG48,PNG64,APNG,JPEG,JPG,JPE,PJPEG,GIF,GIF87,WEBP,AVIF,HEIC}"/>
+  <policy domain="module" rights="none" pattern="{MSL,MVG,PS,PDF,XPS,SVG,MSVG,URL,TEXT,LABEL,EPHEMERAL}"/>
+  <policy domain="filter" rights="none" pattern="*"/>
+  <policy domain="path" rights="none" pattern="@*"/>
+</policymap>

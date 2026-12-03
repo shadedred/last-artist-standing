@@ -257,7 +257,7 @@ class User < ApplicationRecord
   end
 
   def latest_ban
-    site_ban.find_by("'#{Time.now.utc}' < expiration")
+    site_ban.find_by('expiration > ?', Time.now.utc.to_date)
   end
 
   def lift_ban(reason, moderator)

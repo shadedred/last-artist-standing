@@ -8,7 +8,8 @@ module MarkdownHelper
   def render_markdown(body)
     return if body.nil?
 
-    html_renderer = Redcarpet::Render::HTML.new(escape_html: true, no_images: true)
+    html_renderer = Redcarpet::Render::HTML.new(escape_html: true, no_images: true,
+                                                safe_links_only: true)
     markdown = Redcarpet::Markdown
                .new(html_renderer, no_intra_emphasis: true, underline: true, autolink: true)
 
@@ -86,7 +87,7 @@ module MarkdownHelper
               !Submission.find(q_id).approved ||
               Submission.find(q_id).soft_deleted
 
-    "[\\>\\>S#{q_id}](/submissions/#{q_id})"
+    "[\\>\\>S#{q_id}](#{Rails.application.config.relative_url_root}/submissions/#{q_id})"
   end
 
   # checks to see if a comment is exists and is not part of a deleted submission or discussion
