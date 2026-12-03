@@ -25,7 +25,7 @@ class CommentsController < ApplicationController
 
     unless @comment.save
       flash[:error] = "Comment failed to post: #{@comment.errors.full_messages.join(', ')}"
-      redirect_back(fallback_location: '/')
+      redirect_back(fallback_location: root_path)
       return
     end
 
@@ -38,7 +38,7 @@ class CommentsController < ApplicationController
     send_notifications
 
     flash[:success] = 'Comment posted successfully!'
-    redirect_back(fallback_location: '/')
+    redirect_back(fallback_location: root_path)
   end
 
   def destroy
@@ -95,7 +95,7 @@ class CommentsController < ApplicationController
     return if has_permission
 
     flash[:error] = error
-    redirect_back(fallback_location: '/')
+    redirect_back(fallback_location: root_path)
   end
 
   def send_notification(message, user_id)

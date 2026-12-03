@@ -32,7 +32,7 @@ class HousesController < ApplicationController
       old_house_name = @house.house_name
       @house.update(house_params)
       log_update(old_house_name)
-      redirect_to '/houses'
+      redirect_to houses_path
     end
   end
 
@@ -47,7 +47,7 @@ class HousesController < ApplicationController
     else
       flash[:error] = "You cannot join this house because #{reason}."
     end
-    redirect_to '/houses'
+    redirect_to houses_path
   end
 
   private

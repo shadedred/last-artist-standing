@@ -1,6 +1,12 @@
 # frozen_string_literal: true
 
-# This file is used by Rack-based servers to start the application.
+require_relative 'config/environment'
 
-require ::File.expand_path('config/environment', __dir__)
-run Rails.application
+# RAILS_RELATIVE_URL_ROOT lets the app be served under a sub-path (e.g. a
+# staging copy at https://example.org/dadtest/). Unset => served at /.
+relative_root = ENV.fetch('RAILS_RELATIVE_URL_ROOT', '').chomp('/')
+if relative_root.empty?
+  run Rails.application
+else
+  map(relative_root) { run Rails.application }
+end
