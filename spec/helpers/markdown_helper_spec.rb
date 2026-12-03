@@ -111,10 +111,11 @@ describe MarkdownHelper do
   end
 
   context 'with quotes' do
-    it 'doubles carriage return newlines' do
+    # Newline doubling was intentionally removed in #257 (2d48293).
+    it 'leaves carriage return newlines alone' do
       com = create :comment, :submission_comment, body: "a\r\na"
       parse_quotes(com.body)
-      expect(com.body).to eq("a\r\n\r\na")
+      expect(com.body).to eq("a\r\na")
     end
 
     it 'breaks up quotes not at the start of the line' do

@@ -37,3 +37,6 @@
 private/
 
 /config/master.key
+
+# Local tool output
+.playwright-mcp/

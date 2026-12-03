@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Run the spec suite inside Docker (Linux), against Postgres $POSTGRES_VERSION.
+#   bin/docker-test                      # whole suite
+#   bin/docker-test spec/integration     # a subset
+# TEST_DB=name gives an isolated database (for running several suites in parallel).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+DB="${TEST_DB:-database_test}"
+docker compose run --rm -T \
+  -e RAILS_ENV=test \
+  -e DATABASE_URL="postgresql://postgres:postgres@db:5432/${DB}" \
+  app bash -c "bin/rails db:create db:schema:load >/dev/null 2>&1 || bin/rails db:create db:schema:load; bundle exec rspec $*"

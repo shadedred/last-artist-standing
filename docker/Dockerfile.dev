@@ -1,0 +1,16 @@
+# Development / CI image. RUBY_VERSION is a build arg so the same file serves
+# the pre-upgrade baseline and the upgraded app.
+ARG RUBY_VERSION=4.0.10
+FROM ruby:${RUBY_VERSION}-bookworm
+
+RUN apt-get update -qq && apt-get install -y --no-install-recommends \
+      build-essential libpq-dev postgresql-client imagemagick nodejs git \
+    && rm -rf /var/lib/apt/lists/*
+# Hardened ImageMagick policy for untrusted uploads.
+COPY docker/imagemagick-policy.xml /etc/ImageMagick-6/policy.xml
+
+WORKDIR /app
+ENV BUNDLE_PATH=/bundle BUNDLE_JOBS=4
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+COPY . .

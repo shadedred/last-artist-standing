@@ -193,3 +193,6 @@ RSpec.configure do |config|
   #   # as the one that triggered the failure.
   #   Kernel.srand config.seed
 end
+
+# Loaded after the DatabaseCleaner hooks above so integration hooks run inside the transaction.
+Dir[File.expand_path('support/**/*.rb', __dir__)].sort.each { |f| require f }
