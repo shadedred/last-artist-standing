@@ -25,7 +25,7 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/database_test
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install system packages
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends imagemagick libpq-dev
@@ -54,6 +54,6 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build production image
         run: docker build -t last-artist-standing .
