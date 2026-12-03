@@ -1,6 +1,6 @@
 javascript:
   $(function () {
-    $('[data-toggle="tooltip"]').tooltip()
+    $('[data-bs-toggle="tooltip"]').tooltip()
   })
 
 div.house-container
@@ -28,7 +28,7 @@ div.house-container
             b style="flex: 1" #{h.house_name}
             b #{"🥇" if h.place == '1st'} #{"🥈" if h.place == '2nd'} #{"🥉" if h.place == '3rd'}
             - unless !logged_in? || in_a_house?(current_user.id) || h.old_house?
-              = form_with(url: "/houses/#{h.id}/join", method: 'post', id: "join--#{h.id}") do |form|
+              = form_with(url: join_house_path(h.id), method: 'post', id: "join--#{h.id}") do |form|
                 = form.button type: "submit", id: "join-house"
                   i.fa.fa-user-plus
             - if logged_in_as_moderator && !h.old_house?
@@ -53,9 +53,9 @@ div.house-container
                     = image_tag "https://s3.us-east-2.amazonaws.com/do-art-daily-public/Default+User+Thumb.png"
                   p Deleted User
                 - else
-                  a href="/users/#{u.user.id}"
+                  a href=user_path(u.user.id)
                     = image_tag u.user.profile_picture
-                  a href="/users/#{u.user.id}"
+                  a href=user_path(u.user.id)
                     p #{u.user.username}
                 div.house-spacer
                 p #{u[:score] / 60} hr #{u[:score] % 60}min

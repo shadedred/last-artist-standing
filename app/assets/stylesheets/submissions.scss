@@ -19,3 +19,10 @@
 #drawing-row > h2 {
   text-align: center;
 }
+
+// The preview <img> is itself a .col-9. Bootstrap 4 capped columns with
+// max-width: 75%; Bootstrap 5 sizes them with width alone, which the
+// `width: 100%` above would override.
+#drawing-preview.col-9 {
+  max-width: 75%;
+}

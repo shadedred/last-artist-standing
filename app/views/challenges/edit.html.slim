@@ -12,7 +12,7 @@
 
           .card-body
             | This challenge has been completed. If you wish to update anything, contact an administrator.
-            a.btn.btn-primary style="float: right" href="/challenges"
+            a.btn.btn-primary style="float: right" href=challenges_path
               span.fa.fa-undo
               |  Back
       - elsif Time.now.utc.to_date >= @challenge.start_date

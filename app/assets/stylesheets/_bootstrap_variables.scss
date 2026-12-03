@@ -1,0 +1,72 @@
+// Bootstrap 5 variable overrides, imported by application.scss *before*
+// vendor/assets/stylesheets/_bootstrap.scss.
+//
+// The site was designed against Bootstrap 4.6. These values put back the
+// Bootstrap 4 defaults wherever Bootstrap 5 changed them in a way that is visible
+// on this site, so the upgrade changes as little of the look as possible.
+
+// Bootstrap 4 palette (Bootstrap 5 moved to brighter blues, greens and cyans).
+$blue:    #007bff;
+$pink:    #e83e8c;
+$green:   #28a745;
+$cyan:    #17a2b8;
+
+// Bootstrap 4 picked text color on buttons with a YIQ brightness check. With the
+// Bootstrap 4 palette, the Bootstrap 5 WCAG check at 4.5 would switch
+// primary/success/info buttons to black text. 2.5 keeps white text on those and
+// dark text on warning/light, as in Bootstrap 4.
+$min-contrast-ratio: 2.5;
+
+// Bootstrap 4 font stack. Bootstrap 5 puts system-ui first.
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+// Bootstrap 4 left links without an underline until hover.
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+// Bootstrap 4 had no responsive font sizing or smooth scrolling by default.
+$enable-rfs: false;
+$enable-smooth-scroll: false;
+// The site has no dark theme, so don't generate the data-bs-theme="dark" CSS.
+$enable-dark-mode: false;
+
+// Bootstrap 4 radii and border color.
+$border-radius:    .25rem;
+$border-radius-sm: .2rem;
+$border-radius-lg: .3rem;
+$border-color-translucent: rgba(#000, .125);
+
+// Bootstrap 4 grid: 30px gutters, and .container stops growing at xl (1140px)
+// instead of widening again at the new xxl breakpoint.
+$grid-gutter-width: 30px;
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px
+);
+
+// Bootstrap 4 tables had transparent cells that inherited the text color. Several
+// tables sit on dark, colored cards (home page), so keep that.
+$table-bg: transparent;
+$table-color: inherit;
+$table-cell-padding-y: .75rem;
+$table-cell-padding-x: .75rem;
+$table-cell-padding-y-sm: .3rem;
+$table-cell-padding-x-sm: .3rem;
+
+// Bootstrap 4 navbar padding. The header nav has no inner .container.
+$navbar-padding-x: 1rem;
+$navbar-dark-color: rgba(#fff, .5);
+
+// Bootstrap 4 cards.
+$card-spacer-y: 1.25rem;
+$card-spacer-x: 1.25rem;
+$card-cap-padding-y: .75rem;
+
+// Bootstrap 4 alerts and badges.
+$alert-padding-y: .75rem;
+$alert-padding-x: 1.25rem;
+$badge-font-size: 75%;
+$badge-padding-y: .25em;
+$badge-padding-x: .4em;

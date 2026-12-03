@@ -10,13 +10,13 @@
             ul
               - @house.errors.messages.each do |message|
                 li = "#{(message[0].to_s.sub('_', ' ').sub('base', '')).titleize + ' ' + message[1][0]}"
-        .form-group.row
+        .mb-3.row
           .col-3 = h.label :house_name, "House Name:"
           .col-9 = h.text_field :house_name
-        .form-group.row
+        .mb-3.row
           .col-3 = label :reason, "Reason:"
           .col-9 = text_field :reason, :reason, required: true
-        .form-group.row
+        .mb-3.row
           .col-sm-5
             = link_to "Cancel", :houses, class: "btn btn-danger", style: "width: 100%"
           .col-sm-2

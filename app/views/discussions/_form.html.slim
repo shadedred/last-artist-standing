@@ -26,25 +26,25 @@ javascript:
                 - @discussion.errors.full_messages.each do |message|
                   li = message
           
-          .form-group.row
+          .mb-3.row
             .col-3 Board:
             .col-9 = @board.title
           
           = hidden_field_tag :alias, @board.alias
         
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :title
             .col-9 = f.text_field :title
 
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :nsfw_level
-            .col-9 = f.select :nsfw_level, options_for_select([['Safe', 1], ['Questionable', 2], ['Explicit', 3]], @discussion.nsfw_level), {}, { class: 'custom-select' }
+            .col-9 = f.select :nsfw_level, options_for_select([['Safe', 1], ['Questionable', 2], ['Explicit', 3]], @discussion.nsfw_level), {}, { class: 'form-select' }
 
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :allow_anon, "Allow Anonymous Replies?"
             .col-9 = f.check_box :allow_anon, id: "AllowAnonCheckbox", style: "width: auto;"
 
-          #AnonymousRow.form-group.row hidden=true
+          #AnonymousRow.mb-3.row hidden=true
             .col-3 = f.label :anonymous, "Create Thread Anonymously?"
             .col-9 = f.check_box :anonymous, style: "width: auto;"
 
@@ -61,11 +61,11 @@ javascript:
                   - @comment.errors.full_messages.each do |message|
                     li = message
 
-            .form-group.row
+            .mb-3.row
               .col-3 = u.label :body
               .col-9 = u.text_area :body
           
-          .form-group.row
+          .mb-3.row
             .offset-sm-6.col-sm-6 = f.submit "Create Thread", class: 'btn btn-primary', style: "margin-bottom: 0;"
     
     .col-lg-1

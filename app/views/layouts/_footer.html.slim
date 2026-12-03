@@ -6,13 +6,13 @@ footer.footer style="background-color: rgba(223, 223, 255, 0.9);"
         = mail_to "lastartiststanding3@gmail.com", "Contact "
         a href="https://github.com/LastArtistStanding/last-artist-standing/" Want to Help?
 
-      .credits.ml-auto
+      .credits.ms-auto
         span.copyright
           | Do Art Daily 
           / The patch note is null unless `dad_tasks:update_patch_notes` has been run,
           / which is the case in the test environment.
           - unless PatchNote.last.nil?
-            = link_to PatchNote.last.patch, "/news"
+            = link_to PatchNote.last.patch, news_path
           = " ©#{Time.now.utc.year}"
           |  made by 
           a href="https://github.com/the1banana" the1banana

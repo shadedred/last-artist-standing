@@ -80,7 +80,7 @@
               | Avatar #{@user.errors[:avatar][0]}
 
           = f.label :nsfw_level, "Content Filter Level"
-          = f.select :nsfw_level, options_for_select([['Safe', 1], ['Questionable', 2], ['Explicit', 3]], @user.nsfw_level), {}, class: "form-control #{@user.errors.any? ? (@user.errors.key?(:nsfw_level) ? 'is-invalid' : 'is-valid') : '' }"
+          = f.select :nsfw_level, options_for_select([['Safe', 1], ['Questionable', 2], ['Explicit', 3]], @user.nsfw_level), {}, class: "form-select #{@user.errors.any? ? (@user.errors.key?(:nsfw_level) ? 'is-invalid' : 'is-valid') : '' }"
           - if @user.errors.key?(:nsfw_level)
             .invalid-feedback-rails
               | NSFW Level #{@user.errors[:nsfw_level][0]}
@@ -88,7 +88,7 @@
         .card-header
           b Delete Account 
         .card-body style='display: flex; justify-content: center;'
-          = link_to "/users/#{@user.id}/delete", class: "btn btn-danger"
+          = link_to delete_user_path(@user), class: "btn btn-danger"
             - unless @user.marked_for_death
               i.fa.fa-user-times
               |  Nuke My Account
@@ -104,9 +104,9 @@
       - @followers.each do |f|
         div.following-table-cell
           div.followed-user-cell
-            a href="/users/#{f.following.id}"
+            a href=user_path(f.following.id)
               = image_tag f.following.profile_picture
-            a href="/users/#{f.following.id}"
+            a href=user_path(f.following.id)
               p #{f.following.username} 
           = render partial: "application/follower_button", locals: {user: f.following}
     - else

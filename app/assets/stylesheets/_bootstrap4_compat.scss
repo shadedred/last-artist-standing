@@ -1,0 +1,82 @@
+// Layout behaviour that Bootstrap 5 changed and the views still rely on.
+// Imported by application.scss right after Bootstrap.
+
+// Bootstrap 5 gives *every* direct child of .row column sizing (width: 100%) and
+// gutter padding. Bootstrap 4 did that only for .col* elements. Several views
+// put plain elements (headings, <nav>, <ul>, <br>, <b>) straight into a .row,
+// so give non-column children their Bootstrap 4 flex-item behaviour back.
+.row > :not([class*="col"]) {
+  flex-shrink: 1;
+  width: auto;
+  max-width: none;
+  padding-right: 0;
+  padding-left: 0;
+  margin-top: 0;
+}
+
+// Bootstrap 4 Reboot gave every <label> a bottom margin. Bootstrap 5 moved that
+// to the opt-in .form-label class, and the forms here use plain labels.
+label {
+  margin-bottom: .5rem;
+}
+
+// Bootstrap 4 made .navbar-brand an inline-block. In Bootstrap 5 it relies on
+// being a flex item of .navbar, but the header wraps it in .navbar-translate, so
+// it would collapse to inline and lose its vertical padding.
+.navbar-brand {
+  display: inline-block;
+}
+
+// Bootstrap 4's `.navbar-dark .navbar-nav .nav-link` color out-ranked the
+// header's `.drophover { color: yellow }`, so the notification bell rendered in
+// the normal nav-link color. Bootstrap 5's lower-specificity nav-link rule
+// would let the yellow through; keep the original look.
+.navbar-nav .nav-link.drophover {
+  color: var(--bs-navbar-color);
+
+  &:hover,
+  &:focus {
+    color: var(--bs-navbar-hover-color);
+  }
+}
+
+// Bootstrap 4 tables drew a top border on every cell (and a 2px bottom border
+// under the head). Bootstrap 5 draws bottom borders instead.
+.table > :not(caption) > * > * {
+  border-top-width: var(--bs-border-width);
+  border-bottom-width: 0;
+}
+
+.table > thead > * > * {
+  border-bottom-width: calc(var(--bs-border-width) * 2);
+}
+
+// .thead-light / .thead-dark became .table-light / .table-dark on the <thead>;
+// keep the Bootstrap 4 header colors (Bootstrap 5's light is near-white and its
+// dark is darker).
+thead.table-light {
+  --bs-table-color: #{$gray-700};
+  --bs-table-bg: #{$gray-200};
+  --bs-table-border-color: #{$gray-300};
+}
+
+thead.table-dark {
+  --bs-table-color: #{$white};
+  --bs-table-bg: #{$gray-800};
+  --bs-table-border-color: #454d55;
+}
+
+// Bootstrap 4 gave every column class `position: relative` and gutter padding
+// wherever it was used. Bootstrap 5 pads only direct children of .row (via
+// .row > *) and drops the relative positioning. Some views put column classes
+// on elements outside a row (e.g. the date_select menus on the challenge forms).
+.col,
+[class^="col-"],
+[class*=" col-"] {
+  position: relative;
+}
+
+:is(.col, [class^="col-"], [class*=" col-"]):not(.row > *) {
+  padding-right: $grid-gutter-width * .5;
+  padding-left: $grid-gutter-width * .5;
+}

@@ -17,7 +17,7 @@ javascript:
         | We're sorry to see you go. If you would like to explain, we would like to know what made you decide to leave.
         |  If you need or want a response, please provide contact information so we can reach out to you.
       br
-        = form_with(url: "/users/#{@user.id}", method: 'delete') do |form|
+        = form_with(url: user_path(@user), method: 'delete') do |form|
           = label_tag :body 
             b Submit Feedback (optional)
           = form.text_area :body
@@ -42,5 +42,5 @@ javascript:
     .card-header
       b Click here to cancel account deletion
     .card-body
-      = form_with url: "/users/#{@user.id}/cancel_delete", method: "post" do |g|
+      = form_with url: user_cancel_delete_path(@user), method: "post" do |g|
         = g.submit "Cancel Deleting Your Account.", class: "btn btn-danger"

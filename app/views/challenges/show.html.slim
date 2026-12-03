@@ -15,7 +15,7 @@
           .card
             .card-header
               b Challenge Details
-              a.btn.btn-primary style="float: right; margin-left: 0.5rem; margin-top: -0.25rem; margin-bottom: -0.5rem;" href="/challenges"
+              a.btn.btn-primary style="float: right; margin-left: 0.5rem; margin-top: -0.25rem; margin-bottom: -0.5rem;" href=challenges_path
                 i.fa.fa-undo
                 |  Back
 
@@ -24,31 +24,31 @@
                 |  Show Entries
 
             .card-body
-              .form-group.row
+              .mb-3.row
                 .col-3 = label_tag :name
                 .col-9 = @challenge.name
 
-              .form-group.row
+              .mb-3.row
                 .col-3 = label_tag :description
                 .col-9 = simple_format(@challenge.link_form)
 
-              .form-group.row
+              .mb-3.row
                 .col-3 = label_tag :nsfw_level
                 .col-9 = nsfw_string(@challenge.nsfw_level)
 
-              .form-group.row
+              .mb-3.row
                 .col-3 = label_tag :start_date
                 .col-9 = date_string(@challenge.start_date)
 
-              .form-group.row
+              .mb-3.row
                 .col-3 = label_tag :end_date
                 .col-9 = date_string(@challenge.end_date)
 
-              .form-group.row
+              .mb-3.row
                 .col-3 = label_tag :streak_based
                 .col-9 = @challenge.streak_based ? "Yes" : "No"
 
-              .form-group.row
+              .mb-3.row
                 .col-3 = label_tag :postfrequency
                 .col-9 = frequency_string(@challenge.postfrequency, false)
 
@@ -57,17 +57,17 @@
               b Reward
 
             .card-body
-              .form-group.row
+              .mb-3.row
                 .col-3 = label_tag "Badge Name"
                 .col-9 = @badge.name
 
-              .form-group.row
+              .mb-3.row
                 .col-3 = label_tag "Badge Appearance"
                 .col-9 = image_tag safe_badge_avatar(@badge), alt: @badge.name
 
               .table-responsive
                 table.table.table-sm
-                  thead.thead-light
+                  thead.table-light
                     tr
                       th scope="col" Score
                       th scope="col" Prestige
@@ -86,7 +86,7 @@
                 b Moderation
               
               .card-body style="text-align: center;"
-                = form_with url: "#{challenge_path(@challenge)}/mod_action" do |f|
+                = form_with url: mod_action_challenge_path(@challenge) do |f|
                   = f.text_field :reason, placeholder: "Reason", required: true, style: "width: 50%;"
                   br
                   = f.button @challenge.soft_deleted ? "Undo Soft Delete" : "Soft Delete", name: 'toggle_soft_delete', class: "btn #{@challenge.soft_deleted ? 'btn-success' : 'btn-danger'}"
@@ -107,7 +107,7 @@
 
               .card-body.table-responsive
                 table.table.table-sm
-                  thead.thead-light
+                  thead.table-light
                     tr
                       th scope="col" User
                       th scope="col" Final Score
@@ -167,7 +167,7 @@
                 br
 
               table.table.table-sm
-                thead.thead-light
+                thead.table-light
                   tr
                     th scope="col"
                     th scope="col" User

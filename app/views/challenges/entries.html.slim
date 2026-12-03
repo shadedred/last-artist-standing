@@ -29,30 +29,30 @@
                   - @entries.each do |submission|
                     li
                       .submissionIcon
-                        a.submissionAuthor href="/users/#{submission.user.id}" class="#{submission.approved ? '' : 'unapproved'} #{submission.soft_deleted ? 'softDeleted' : ''}"
+                        a.submissionAuthor href=user_path(submission.user.id) class="#{submission.approved ? '' : 'unapproved'} #{submission.soft_deleted ? 'softDeleted' : ''}"
                           img src="#{ submission.user.profile_picture }"
                           = submission.user.username
-                        a.submissionThumbnail href="/submissions/#{submission.id}"
+                        a.submissionThumbnail href=submission_path(submission)
                           img.submissionThumbnail { 
                             src="#{safe_submission_thumb(submission)}"
                             alt="#{submission.display_title}" 
                             data-drawing="#{safe_submission_drawing(submission)}" 
-                            data-details="/submissions/#{submission.id}"
+                            data-details=submission_path(submission)
                           }
                         .submissionNotes class="#{submission.approved ? '' : 'unapproved'} #{submission.soft_deleted ? 'softDeleted' : ''}"
                           = submission.created_at.strftime("%H:%M:%S")
                           | &nbsp;
                           - unless submission.approved
-                            i.fa.fa-warning data-toggle="tooltip" data-placement="top" title="Unapproved"
+                            i.fa.fa-warning data-bs-toggle="tooltip" data-bs-placement="top" title="Unapproved"
                             | &nbsp;
                           - if submission.soft_deleted
-                            i.fa.fa-minus-circle data-toggle="tooltip" data-placement="top" title="Soft Deleted"
+                            i.fa.fa-minus-circle data-bs-toggle="tooltip" data-bs-placement="top" title="Soft Deleted"
                             | &nbsp;
                           - if submission.is_animated_gif
-                            i.fa.fa-film data-toggle="tooltip" data-placement="top" title="Animated"
+                            i.fa.fa-film data-bs-toggle="tooltip" data-bs-placement="top" title="Animated"
                             | &nbsp;
                           - if submission.num_comments > 0
-                            i.fa.fa-comments-o data-toggle="tooltip" data-placement="top" title="Has Comments"
+                            i.fa.fa-comments-o data-bs-toggle="tooltip" data-bs-placement="top" title="Has Comments"
                             | &nbsp;
                             = submission.num_comments
 
@@ -62,7 +62,7 @@
             .digg_pagination
               = will_paginate @entries, container: false
 
-      a.btn.btn-primary href="/challenges/#{@challenge.id}"
+      a.btn.btn-primary href=challenge_path(@challenge)
         span.fa.fa-undo
         |  Back
 

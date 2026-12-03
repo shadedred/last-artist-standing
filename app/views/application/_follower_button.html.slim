@@ -3,7 +3,7 @@ javascript:
   
   function unfollow(id) {
     let xhttp = new XMLHttpRequest();
-    xhttp.open("post", '/unfollow/' + id, true)
+    xhttp.open("post", '#{root_path}unfollow/' + id, true)
     xhttp.onreadystatechange = function () {
       if (this.readyState === 4 && this.status === 200) {
         let unfollowBtn = document.getElementById('unfollow--' + id)
@@ -12,7 +12,7 @@ javascript:
         unfollowBtn.classList.remove('btn-danger')
         unfollowBtn.classList.add('btn-primary')
         unfollowBtn.onclick = () => { follow(id); return false }
-        unfollowBtn.href = "/follow/#{user.id}"
+        unfollowBtn.href = "#{follow_path(user.id)}"
         unfollowBtn.id = 'follow--' + id
       }
     };
@@ -22,7 +22,7 @@ javascript:
 
   function follow(id) {
     let xhttp = new XMLHttpRequest();
-    xhttp.open("post", '/follow/' + id, true)
+    xhttp.open("post", '#{root_path}follow/' + id, true)
     xhttp.onreadystatechange = function () {
       if (this.readyState === 4 && this.status === 200) {
         let followBtn = document.getElementById('follow--' + id)
@@ -31,7 +31,7 @@ javascript:
         followBtn.classList.remove('btn-primary')
         followBtn.classList.add('btn-danger')
         followBtn.onclick = () => { unfollow(id); return false }
-        followBtn.href = "/unfollow/#{user.id}"
+        followBtn.href = "#{unfollow_path(user.id)}"
         followBtn.id = 'unfollow--' + id
       }
     };
@@ -41,9 +41,9 @@ javascript:
 
 - if logged_in?
   - if follows?(user.id)
-    = form_with(url: "/unfollow/#{user.id}", method: 'post') do |form|
+    = form_with(url: unfollow_path(user.id), method: 'post') do |form|
       = form.submit "Unfollow", class: "btn btn-danger", id: "unfollow--#{user.id}", onclick: "javascript:unfollow(#{user.id}); return false;", style: "max-width: 124px"
   - else
-    = form_with(url: "/follow/#{user.id}", method: 'post') do |form|
+    = form_with(url: follow_path(user.id), method: 'post') do |form|
       = form.submit "Follow", class: "btn btn-primary", id: "follow--#{user.id}", onclick: "javascript:follow(#{user.id}); return false;", style: "max-width: 124px"
     

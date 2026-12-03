@@ -1,8 +1,7 @@
-//= require jquery
-//= require bootstrap
+//= require jquery3
 //= require popper
-//= require bootstrap-sprockets
-//= require jquery_ujs
+//= require bootstrap
+//= require rails-ujs
 //= require_tree
 //= link comments/writing_utils.js
 //= link submissions/keyboard_navigation.js

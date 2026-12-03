@@ -3,10 +3,10 @@
 <script>
   // Needed to activate tooltips.
   $(function () {
-    $('[data-toggle="tooltip"]').tooltip()
+    $('[data-bs-toggle="tooltip"]').tooltip()
   })
   $(function () {
-    $('[data-toggle="popover"]').popover()
+    $('[data-bs-toggle="popover"]').popover()
   })
 
   function pad(n) {
@@ -137,7 +137,7 @@
           <div class="card-body">
             They will be open until
             <%= Date.parse(ModeratorApplicationsController.applications_deadline).to_formatted_s(:long_ordinal) %>.<br>
-            <a href="/moderator_applications">Submit yours now!</a>
+            <a href="<%= moderator_applications_path %>">Submit yours now!</a>
           </div>
         </div>
       <% end %>
@@ -217,7 +217,7 @@
           <br><br>
           <% end %>
           <table class="table table-sm">
-            <thead class="thead-dark">
+            <thead class="table-dark">
               <tr>
                 <th scope="col">ICO</th>
                 <th scope="col">Active Challenge</th>
@@ -238,7 +238,7 @@
               </tr>
               <% end %>
             </tbody>
-            <thead class="thead-dark">
+            <thead class="table-dark">
               <tr>
                 <th scope="col">ICO</th>
                 <th scope="col">Upcoming Challenge</th>
@@ -276,7 +276,7 @@
             <% @latest_eliminations.each do |elim| %>
             <% user = elim.user %>
             <% avatarURL = user.profile_picture %>
-            <%= link_to image_tag(avatarURL, :title => "#{user.username} (Streak: #{elim.score})", :style => "width: 50px; margin: 0.25rem;", :data => { :toggle => "tooltip", :placement => "top" }, :alt => "#{user.username}"), user %>
+            <%= link_to image_tag(avatarURL, :title => "#{user.username} (Streak: #{elim.score})", :style => "width: 50px; margin: 0.25rem;", :data => { :bs_toggle => "tooltip", :bs_placement => "top" }, :alt => "#{user.username}"), user %>
             <% end %>
           </div>
         </div>
@@ -289,14 +289,14 @@
             <% @level_ups.each do |award| %>
               <% user = award.user %>
               <% avatarURL = user.profile_picture %>
-              <%= link_to image_tag(avatarURL, :title => "#{user.username} - Level #{award.prestige} (#{pluralize(BadgeMap.where(:prestige => award.prestige, :badge_id => 1).first.required_score, "submission")})", :style => "width: 50px; margin-right: 0.5rem; margin-bottom: 0.5rem;", :data => { :toggle => "tooltip", :placement => "top" }, :alt => "#{user.username}"), user %>
+              <%= link_to image_tag(avatarURL, :title => "#{user.username} - Level #{award.prestige} (#{pluralize(BadgeMap.where(:prestige => award.prestige, :badge_id => 1).first.required_score, "submission")})", :style => "width: 50px; margin-right: 0.5rem; margin-bottom: 0.5rem;", :data => { :bs_toggle => "tooltip", :bs_placement => "top" }, :alt => "#{user.username}"), user %>
             <% end %>
           </div>
         </div>
         <% end %>
 
         <% unless !logged_in? or @user.nil? or !@user.marked_for_deletion %>
-          <%= form_with url: "/users/#{@user.id}/cancel_delete", method: "post" do |f| %>
+          <%= form_with url: user_cancel_delete_path(@user), method: "post" do |f| %>
             <%= f.submit "Your account will be deleted on #{@user.deletion_date}. Click here to cancel.",
                          class: "btn btn-danger", style: "white-space: normal; font-size: larger; height: 5em;" %>
           <% end %>
@@ -305,7 +305,7 @@
         <div class="card homeCardStyle blueCard">
           <div class="card-body" style="text-align: center;">
             <table class="table table-sm">
-              <thead class="thead-dark">
+              <thead class="table-dark">
                 <th>What's happening on DAD?</th>
               </thead>
               <tbody>
@@ -322,7 +322,7 @@
         <div class="card homeCardStyle blueCard">
           <div class="card-body" style="text-align: center;">
             <table class="table table-sm">
-              <thead class="thead-dark">
+              <thead class="table-dark">
                 <th>Forum Discussion</th>
               </thead>
               <tbody>
@@ -371,14 +371,14 @@
               ">
                 <div style="width: 90px; float: left;">
                   <% badge = Badge.find(awardData[1]) %>
-                  <%= link_to image_tag(safe_badge_avatar(badge), :class => "prestige#{awardData[0]}", :data => {:content => "<p style='font-weight: 600;'>#{badge.name}</p>#{simple_format(BadgeMap.find_by({:badge_id => awardData[1], :prestige => awardData[0]}).description)} (Prestige Level: #{awardData[0]})", :trigger => "hover", :toggle => "popover", :placement => "top", :html => "true" }, :alt => "#{badge.name}"), challenge_path(badge.challenge_id) %>
+                  <%= link_to image_tag(safe_badge_avatar(badge), :class => "prestige#{awardData[0]}", :data => {:bs_content => "<p style='font-weight: 600;'>#{ERB::Util.html_escape(badge.name)}</p>#{simple_format(BadgeMap.find_by({:badge_id => awardData[1], :prestige => awardData[0]}).description)} (Prestige Level: #{awardData[0]})", :bs_trigger => "hover", :bs_toggle => "popover", :bs_placement => "top", :bs_html => "true" }, :alt => "#{badge.name}"), challenge_path(badge.challenge_id) %>
                 </div>
                 <div style="width: calc(100% - 90px); float: left;">
                   <% awards.each do |award| %>
                     <% user = award.user %>
                     <% avatarURL = user.profile_picture %>
 
-                    <%= link_to image_tag(avatarURL, :title => "#{user.username}", :style => "width: 25px; margin-right: 0.25rem; margin-bottom: 0.25rem;", :data => { :toggle => "tooltip", :placement => "top" }, :alt => "#{user.username}"), user %>
+                    <%= link_to image_tag(avatarURL, :title => "#{user.username}", :style => "width: 25px; margin-right: 0.25rem; margin-bottom: 0.25rem;", :data => { :bs_toggle => "tooltip", :bs_placement => "top" }, :alt => "#{user.username}"), user %>
                   <% end %>
                 </div>
               </div>
@@ -395,7 +395,7 @@
           <div class="card-header"><b><%= link_to "#{@seasonal_challenge.name} Leaderboard", challenge_path(@seasonal_challenge.id), style: "color: white;" %></b></div>
           <div class="card-body table-responsive">
             <table class="table table-sm">
-              <thead class="thead-dark">
+              <thead class="table-dark">
                 <tr>
                   <th scope="col">Users</th>
                   <th scope="col">Score</th>
@@ -411,7 +411,7 @@
                   <% seasonParts.each do |seasonPart| %>
                     <% user = seasonPart.user %>
                     <% avatarURL = user.profile_picture %>
-                    <%= link_to image_tag(avatarURL, :title => "#{user.username}", :style => "width: 20px; margin: 0.125rem;", :data => { :toggle => "tooltip", :placement => "top" }, :alt => "#{user.username}"), user %>
+                    <%= link_to image_tag(avatarURL, :title => "#{user.username}", :style => "width: 20px; margin: 0.125rem;", :data => { :bs_toggle => "tooltip", :bs_placement => "top" }, :alt => "#{user.username}"), user %>
                   <% end %>
                 </td>
                 <td><%= currScore %></td></tr>

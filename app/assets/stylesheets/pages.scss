@@ -84,6 +84,14 @@ input {
   @extend .is-invalid;
 }
 
+// Compatibility with the pre-upgrade (libsass) output: libsass applied the
+// select/textarea variants of .is-invalid to every .form-control.field_with_errors.
+// Dart Sass scopes them correctly; keep the original look for errored inputs.
+.form-control.field_with_errors {
+  padding-right: 3rem !important;
+  background-position: top calc(0.375em + 0.1875rem) right calc(0.375em + 0.1875rem);
+}
+
 /*
 .field_with_errors {
   @extend .has-error;

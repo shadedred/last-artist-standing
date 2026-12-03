@@ -2,14 +2,14 @@
 
 javascript:
   $(function () {
-    $('[data-toggle="popover"]').popover()
+    $('[data-bs-toggle="popover"]').popover()
   })
   $(function () {
-    $('[data-toggle="tooltip"]').tooltip()
+    $('[data-bs-toggle="tooltip"]').tooltip()
   })
 
 = content_for :head do
-  - unless SiteBan.where("user_id = #{@user.id} AND expiration > '#{Time.now.utc.to_date}'").exists? || !@user.approved
+  - unless SiteBan.where('user_id = ? AND expiration > ?', @user.id, Time.now.utc.to_date).exists? || !@user.approved
     meta property="og:title" content="Do Art Daily! #{@user.username}"
     meta property="og:description" content="User page of #{@user.username}"
     meta property="og:image" content="#{@user.profile_picture}"
@@ -64,7 +64,7 @@ javascript:
             b Moderation
           
           .card-body style="text-align: center;"
-            = form_with url: "#{user_path(@user)}/mod_action" do |f|
+            = form_with url: mod_action_user_path(@user) do |f|
               = f.text_field :reason, placeholder: "Reason", required: true
               - unless @user.approved
                 = f.button "Approve User", name: 'approve', class:"btn btn-success", style: "margin-top: 5px;"
@@ -114,14 +114,14 @@ javascript:
             - @awards.each do |award|
               - badge = award.badge
               - badgeURL = safe_badge_avatar(badge)
-              = link_to image_tag(badgeURL, class: "prestige#{award.prestige}", data: {content: "<p style='font-weight: 600;'>#{award.badge.name}</p>#{simple_format(BadgeMap.find_by({badge_id: award.badge.id, prestige: award.prestige}).description)} (Prestige Level: #{award.prestige})", trigger: "hover", toggle: "popover", placement: "top", html: "true", alt: "#{award.badge.name}" }), challenge_path(badge.challenge_id) 
+              = link_to image_tag(badgeURL, class: "prestige#{award.prestige}", data: {bs_content: "<p style='font-weight: 600;'>#{ERB::Util.html_escape(award.badge.name)}</p>#{simple_format(BadgeMap.find_by({badge_id: award.badge.id, prestige: award.prestige}).description)} (Prestige Level: #{award.prestige})", bs_trigger: "hover", bs_toggle: "popover", bs_placement: "top", bs_html: "true", alt: "#{award.badge.name}" }), challenge_path(badge.challenge_id) 
             - if @awards.blank?
               | No badges awarded yet!
 
       .card
         .card-header
           b Latest Submissions
-          a.btn.btn-primary style="float: right; margin-top: -0.25rem; margin-bottom: -0.5rem;" href="#{@user.id}/submissions"
+          a.btn.btn-primary style="float: right; margin-top: -0.25rem; margin-bottom: -0.5rem;" href=submissions_user_path(@user)
             i.fa.fa-picture-o aria-hidden="true"
             |  Show All Submissions
 

@@ -2,7 +2,7 @@
   .card-header
     - if comment.anonymous
       - if logged_in_as_moderator && comment.soft_deleted
-        b style="cursor: pointer;" data-toggle="tooltip" data-placement="top" title="Click to reveal name" onclick="javascript: this.hidden=true; document.getElementById('RevealedName#{comment.id}').hidden=false;" Anonymous
+        b style="cursor: pointer;" data-bs-toggle="tooltip" data-bs-placement="top" title="Click to reveal name" onclick="javascript: this.hidden=true; document.getElementById('RevealedName#{comment.id}').hidden=false;" Anonymous
         b id="RevealedName#{comment.id}" hidden=true = link_to comment.user.username, comment.user
       - else
         b Anonymous
@@ -24,7 +24,7 @@
     - if comment.soft_deleted && !logged_in_as_moderator
       | This comment has been removed because it did not abide by Do Art Daily's comment rules. Please refer to
       |  
-      a href="/help" the help page
+      a href=help_path the help page
       |  for more information.
     - else
       = simple_format(comment.link_form)

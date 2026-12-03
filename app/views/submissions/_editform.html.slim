@@ -1,10 +1,10 @@
 javascript:
   // Needed to activate tooltips.
   $(function () {
-    $('[data-toggle="tooltip"]').tooltip()
+    $('[data-bs-toggle="tooltip"]').tooltip()
   })
   $(function () {
-    $('[data-toggle="popover"]').popover()
+    $('[data-bs-toggle="popover"]').popover()
   })
 
   // Paste image data from clipboard into submission
@@ -57,43 +57,43 @@ javascript:
           br
           br
 
-          .form-group.row id="drawing-row"
+          .mb-3.row id="drawing-row"
             .col-3 style="font-weight: 600;" = f.label :drawing
             br
             .col-3 oninput="setPreview(event.target.files[0])" id="drawing" = f.file_field :drawing, style: "overflow: hidden;"
             h2.col-2 or
             input.col-4 type="text" maxlength="0" placeholder="Paste your drawing here"
 
-          .form-group.row id="preview-row"
+          .mb-3.row id="preview-row"
             .col-3 Preview:
             img.col-9 id="drawing-preview" src="https://do-art-daily-public.s3.us-east-2.amazonaws.com/no_image.png" alt="[No File Selected]"
 
 
-          .form-group.row
+          .mb-3.row
             .col-3 style="font-weight:600;" = f.label :nsfw_level
-            .col-9 = f.select :nsfw_level, options_for_select([['Safe', 1], ['Questionable', 2], ['Explicit', 3]], @submission.nsfw_level), {}, { class: 'custom-select' }
+            .col-9 = f.select :nsfw_level, options_for_select([['Safe', 1], ['Questionable', 2], ['Explicit', 3]], @submission.nsfw_level), {}, { class: 'form-select' }
 
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :title
             .col-9 = f.text_field :title
 
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :description
             .col-9 = f.text_area :description
 
-          .form-group.row
+          .mb-3.row
             .col-6 = f.label :time, "Time Spent (in minutes)"
             .col-6 = f.number_field :time, max: 2880
 
-          .form-group.row
+          .mb-3.row
             .col-6 = f.label :commentable, "Allow Comments?"
             .col-6 = f.check_box :commentable, checked: @submission.commentable, id: "CommentableCheckbox"
           
-          #AllowAnonRow.form-group.row hidden=( @submission.commentable ? nil : true )
+          #AllowAnonRow.mb-3.row hidden=( @submission.commentable ? nil : true )
             .col-6 = f.label :allow_anon, "Allow Anonymous Comments?"
             .col-6 = f.check_box :allow_anon, checked: @submission.allow_anon
 
-          .form-group.row
+          .mb-3.row
             .offset-sm-6.col-sm-6 = f.submit class: 'btn btn-primary', style: "margin-bottom: 0;"
 
     .col-lg-6
@@ -110,11 +110,11 @@ javascript:
                 | (You can change your frequency without penalty.)
 
             - frequency_default = current_user.current_dad_frequency || 1
-            .form-group.row style="margin-bottom: 0;"
+            .row style="margin-bottom: 0;"
               .col-3 = label_tag :postfrequency, "DAD Post Frequency"
-              .col-9 = select_tag :postfrequency, options_for_select([['Daily', 1], ['Every Other Day', 2], ['Every 3 Days', 3], ['Every 4 Days', 4], ['Every 5 Days', 5], ['Every 6 Days', 6], ['Weekly', 7]], frequency_default), { class: 'custom-select' }
+              .col-9 = select_tag :postfrequency, options_for_select([['Daily', 1], ['Every Other Day', 2], ['Every 3 Days', 3], ['Every 4 Days', 4], ['Every 5 Days', 5], ['Every 6 Days', 6], ['Weekly', 7]], frequency_default), { class: 'form-select' }
 
-            .form-group.row
+            .mb-3.row
               .col-3 Seasonal Challenge:
               .col-9 = Challenge.current_season.name
 
@@ -129,7 +129,7 @@ javascript:
 
             - @participations.each do |p|
               - if p.challenge.id != 1 && !p.challenge.seasonal
-                .form-group.row
+                .mb-3.row
                   .col-3 = label_tag p.challenge_id, "#{p.challenge.name}"
                   .col-3 = check_box_tag p.challenge_id, 1, !ChallengeEntry.find_by({challenge_id: p.challenge_id, submission_id: @submission.id}).blank?
                   .col-6

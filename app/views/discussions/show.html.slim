@@ -1,6 +1,6 @@
 - provide(:title, "#{@board.title} - #{@discussion.title}")
 javascript:
-  $(function () { $('[data-toggle="tooltip"]').tooltip() });
+  $(function () { $('[data-bs-toggle="tooltip"]').tooltip() });
 = javascript_include_tag 'comments/writing_utils'
 
 .container-fluid
@@ -16,11 +16,11 @@ javascript:
         - if @discussion.user_id == current_user&.id
           = link_to '<span class="fa fa-trash"></span>'.html_safe, discussion_path(@discussion), method: :delete, data: { confirm: 'Are you sure?' }, class: "btn btn-primary", style: "margin-left: 5px;"
         - if logged_in_as_moderator
-          = form_with url: "#{discussion_path(@discussion)}/mod_action", html: { style: 'width: auto; display: inline-block;' } do |f|
+          = form_with url: mod_action_discussion_path(@discussion), html: { style: 'width: auto; display: inline-block;' } do |f|
             = f.button "", name: 'toggle_pinned', class: "btn #{@discussion.pinned ? 'btn-danger' : 'btn-primary'}", style: "margin-bottom: 0.5rem;" do |b|
               i.fa.fa-thumb-tack
               = @discussion.pinned ? " Unpin Thread" : " Pin Thread"
-          = form_with url: "#{discussion_path(@discussion)}/mod_action", html: { style: 'width: auto; display: inline-block;' } do |f|
+          = form_with url: mod_action_discussion_path(@discussion), html: { style: 'width: auto; display: inline-block;' } do |f|
             = f.button "", name: 'toggle_locked', class: "btn #{@discussion.locked ? 'btn-primary' : 'btn-danger'}", style: "margin-left: 0.5rem; margin-bottom: 0.5rem;" do |b|
               - if @discussion.locked?
                 i.fa.fa-unlock-alt

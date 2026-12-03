@@ -1,6 +1,6 @@
 = form_for(@new_user ||= User.new, remote: true, html: { novalidate: true }) do |f|
 
-  .form-group
+  .mb-3
     = f.label :name
     = f.text_field :name, class: "form-control #{@new_user.errors.any? ? (@new_user.errors.key?(:name) ? 'is-invalid' : 'is-valid') : '' }"
     - if @new_user.errors.key?(:name)

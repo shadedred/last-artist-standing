@@ -21,7 +21,7 @@ javascript:
   var appath = "#{appath}";
   var anpath = "#{anpath}";
   var npath = "#{npath}";
-  $(function () { $('[data-toggle="tooltip"]').tooltip() });
+  $(function () { $('[data-bs-toggle="tooltip"]').tooltip() });
 = javascript_include_tag 'comments/writing_utils'
 = javascript_include_tag 'submissions/keyboard_navigation'
 = javascript_include_tag 'submissions/view_size_change'
@@ -68,7 +68,7 @@ javascript:
             br
           br
 
-          a.btn.btn-primary href="/submissions"
+          a.btn.btn-primary href=submissions_path
             span.fa.fa-undo
             | Back
 
@@ -91,11 +91,11 @@ javascript:
             b Moderation
 
           .card-body style="text-align: center;"
-            = form_with url: "#{submission_path(@submission)}/mod_action" do |f|
+            = form_with url: mod_action_submission_path(@submission) do |f|
               = f.button @submission.approved ? "Disapprove" : "Approve", name: 'toggle_approve', class: "btn #{@submission.approved ? 'btn-warning' : 'btn-success'}", style: "margin-bottom: 5px;"
               - if !@submission.approved?
                 = f.button "Approve/Next", name: 'toggle_approve', class: "btn btn-success", style: "margin-bottom: 5px; margin-left: 5px", value: "next"
-            = form_with url: "#{submission_path(@submission)}/mod_action" do |f|
+            = form_with url: mod_action_submission_path(@submission) do |f|
               = f.text_field :reason, placeholder: "Reason", required: true
               br
               = f.button @submission.soft_deleted ? "Undo Soft Delete" : "Soft Delete", name: 'toggle_soft_delete', class: "btn #{@submission.soft_deleted ? 'btn-success' : 'btn-danger'}"

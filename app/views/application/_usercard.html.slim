@@ -16,13 +16,13 @@ div class="avatarWithName #{'moderator' if user.is_moderator} #{'administrator' 
 
   a href="#{root_url}users/#{user.id}"
     span.fullSizeAvatar
-      = image_tag user.profile_picture, title: "#{frequency_string(user.current_dad_frequency, true)}", alt: "#{user.username}", data: { toggle: "tooltip", placement: "top" }
-      div style="margin-top: 5px;" data-toggle="tooltip" data-placement="top" title="Record Streak: #{user.longest_streak} (Level #{user.highest_level})"
+      = image_tag user.profile_picture, title: "#{frequency_string(user.current_dad_frequency, true)}", alt: "#{user.username}", data: { bs_toggle: "tooltip", bs_placement: "top" }
+      div style="margin-top: 5px;" data-bs-toggle="tooltip" data-bs-placement="top" title="Record Streak: #{user.longest_streak} (Level #{user.highest_level})"
         - user_dad_score = user.current_streak
         .levelOverlay.unselectable
           - if user_dad_score != 0
-            - next_level = BadgeMap.joins(:challenge).where("badge_maps.required_score > #{user_dad_score} AND challenges.end_date is null").order("required_score ASC").first
-            - prev_level = BadgeMap.joins(:challenge).where("badge_maps.required_score <= #{user_dad_score} AND challenges.end_date  is null").order("required_score DESC").first
+            - next_level = BadgeMap.joins(:challenge).where('badge_maps.required_score > ? AND challenges.end_date IS NULL', user_dad_score).order("required_score ASC").first
+            - prev_level = BadgeMap.joins(:challenge).where('badge_maps.required_score <= ? AND challenges.end_date IS NULL', user_dad_score).order("required_score DESC").first
             = "#{user_dad_score}/#{next_level.required_score} to lvl #{next_level.prestige}"
           - else
             | No Active Streak

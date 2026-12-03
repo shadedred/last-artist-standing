@@ -19,19 +19,19 @@
           br
           br
 
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :name
             .col-9 = f.text_field :name
 
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :description
             .col-9 = f.text_area :description
 
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :nsfw_level
-            .col-9 = f.select :nsfw_level, options_for_select([['Safe', 1], ['Questionable', 2], ['Explicit', 3]], @challenge.nsfw_level), {}, { class: 'custom-select' }
+            .col-9 = f.select :nsfw_level, options_for_select([['Safe', 1], ['Questionable', 2], ['Explicit', 3]], @challenge.nsfw_level), {}, { class: 'form-select' }
 
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :start_date
             .col-9 = f.date_select :start_date, {order: [:month, :day, :year], start_year: Time.now.utc.to_date.year}, { class: "col-3" }
 
@@ -39,12 +39,12 @@
             | End dates are 
             b exclusive;
             |  the last submissions day is the one prior.
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :end_date
             .col-9 = f.date_select :end_date, {order: [:month, :day, :year], start_year: Time.now.utc.to_date.year}, {class: 'col-3'}
 
           small style="color: grey;" If enabled, participants can be eliminated from the challenge.
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :streak_based
             .col-9 = f.check_box :streak_based
 
@@ -58,11 +58,11 @@
             b 
               | It is very important to clarify what users are expected to submit to the challenge
               | (final products, WIPs, etc) in your challenge description.
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :postfrequency, "Submission Frequency"
-            .col-9 = f.select :postfrequency, options_for_select([['None', 0], ['Daily', 1], ['Every Other Day', 2], ['Every 3 Days', 3], ['Every 4 Days', 4], ['Every 5 Days', 5], ['Every 6 Days', 6], ['Weekly', 7]], @challenge.postfrequency), { class: 'custom-select' }
+            .col-9 = f.select :postfrequency, options_for_select([['None', 0], ['Daily', 1], ['Every Other Day', 2], ['Every 3 Days', 3], ['Every 4 Days', 4], ['Every 5 Days', 5], ['Every 6 Days', 6], ['Weekly', 7]], @challenge.postfrequency), { class: 'form-select' }
 
-          .form-group.row
+          .mb-3.row
             .offset-sm-6.col-sm-6 = f.submit class: 'btn btn-primary', style: "margin-bottom: 0;"
 
     .col-lg-6
@@ -85,16 +85,16 @@
           br
 
           = fields_for @badge do |v|
-            .form-group.row
+            .mb-3.row
               .col-3 = v.label :name
               .col-9 = v.text_field :name
 
-            .form-group.row
+            .mb-3.row
               .col-3 = v.label :avatar
               .col-9 = v.file_field :avatar
 
           = fields_for @badge_map do |u|
-            .form-group.row
+            .mb-3.row
               .col-3 = u.label :required_score, "Submissions Required"
               .col-9 = u.number_field :required_score, max: 2000
 
@@ -104,10 +104,10 @@
             br
             small style="color: red;"
               b 4 and 5 are reserved for extremely challenging tasks. Please employ restraint when designating the badge's prestige.
-            .form-group.row
+            .mb-3.row
               .col-3 = u.label :prestige
-              .col-9 = u.select :prestige, options_for_select([['1 - Easiest', 1], ['2', 2], ['3', 3], ['4', 4], ['5 - Hardest', 5]], @badge_map.prestige), {}, { class: 'custom-select' }
+              .col-9 = u.select :prestige, options_for_select([['1 - Easiest', 1], ['2', 2], ['3', 3], ['4', 4], ['5 - Hardest', 5]], @badge_map.prestige), {}, { class: 'form-select' }
 
-            .form-group.row
+            .mb-3.row
               .col-3 = u.label :description
               .col-9 = u.text_area :description

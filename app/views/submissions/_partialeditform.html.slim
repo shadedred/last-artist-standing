@@ -32,27 +32,27 @@ javascript:
           br
           br
 
-          .form-group.row
+          .mb-3.row
             .col-3 style="font-weight:600;" = f.label :nsfw_level
-            .col-9 = f.select :nsfw_level, options_for_select([['Safe', 1], ['Questionable', 2], ['Explicit', 3]], 1), {}, { class: 'custom-select' }
+            .col-9 = f.select :nsfw_level, options_for_select([['Safe', 1], ['Questionable', 2], ['Explicit', 3]], 1), {}, { class: 'form-select' }
 
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :title
             .col-9 = f.text_field :title
 
-          .form-group.row
+          .mb-3.row
             .col-3 = f.label :description
             .col-9 = f.text_area :description
 
-          .form-group.row
+          .mb-3.row
             .col-6 = f.label :commentable, "Allow Comments?"
             .col-6 = f.check_box :commentable, checked: @submission.commentable, id: "CommentableCheckbox"
           
-          #AllowAnonRow.form-group.row hidden=( @submission.commentable ? nil : true )
+          #AllowAnonRow.mb-3.row hidden=( @submission.commentable ? nil : true )
             .col-6 = f.label :allow_anon, "Allow Anonymous Comments?"
             .col-6 = f.check_box :allow_anon, checked: @submission.allow_anon
 
-          .form-group.row
+          .mb-3.row
             .offset-sm-6.col-sm-6 = f.submit class: 'btn btn-primary', style: "margin-bottom: 0;"
 
     .col-lg-6

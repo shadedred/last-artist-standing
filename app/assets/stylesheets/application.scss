@@ -13,7 +13,9 @@
  *= require_self
  */
 
+@import 'bootstrap_variables';
 @import 'bootstrap';
+@import 'bootstrap4_compat';
 @import 'pages';
 @import 'sessions';
 @import 'users';
