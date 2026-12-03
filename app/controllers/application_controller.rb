@@ -23,7 +23,7 @@ class ApplicationController < ActionController::Base
   end
 
   def render_not_found
-    render file: Rails.root.join('/public/404.html'), status: :not_found
+    render file: Rails.public_path.join('404.html'), status: :not_found, layout: false
   end
 
   def render_hidden(message)
@@ -59,7 +59,8 @@ class ApplicationController < ActionController::Base
   end
 
   def ensure_unbanned
-    latest_ban = SiteBan.find_by("'#{Time.now.utc}' < expiration AND user_id = #{current_user.id}")
+    latest_ban = SiteBan.find_by('expiration > ? AND user_id = ?', Time.now.utc.to_date,
+                                 current_user.id)
     render '/pages/banned', locals: { ban: latest_ban }, status: :forbidden unless latest_ban.nil?
   end
 
@@ -98,7 +99,7 @@ class ApplicationController < ActionController::Base
     return if request.host == ENV['DAD_DOMAIN']
 
     redirect_to "https://#{ENV['DAD_DOMAIN']}#{request.original_fullpath}",
-                status: :moved_permanently
+                status: :moved_permanently, allow_other_host: true
   end
 
   include SessionsHelper

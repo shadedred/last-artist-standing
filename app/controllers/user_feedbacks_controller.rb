@@ -35,7 +35,7 @@ class UserFeedbacksController < ApplicationController
         format.json { render :show, status: :created, location: @user_feedback }
       else
         format.html { render :new }
-        format.json { render json: @user_feedback.errors, status: :unprocessable_entity }
+        format.json { render json: @user_feedback.errors, status: :unprocessable_content }
       end
     end
   end
@@ -51,7 +51,7 @@ class UserFeedbacksController < ApplicationController
         format.json { render :show, status: :ok, location: @user_feedback }
       else
         format.html { render :edit }
-        format.json { render json: @user_feedback.errors, status: :unprocessable_entity }
+        format.json { render json: @user_feedback.errors, status: :unprocessable_content }
       end
     end
   end

@@ -77,16 +77,20 @@ class PagesController < ApplicationController
   # combines sql strings and filters out results based on nsfw level
   def activity_rows
     Challenge.find_by_sql(
-      "SELECT * FROM (#{challenge_act} UNION #{sub_act} UNION #{comment_submission_act}) AS new_table" \
-      " WHERE nsfw_level <= #{current_user&.nsfw_level || 1} ORDER BY created_at DESC LIMIT 10"
+      [
+        "SELECT * FROM (#{challenge_act} UNION #{sub_act} UNION #{comment_submission_act}) AS new_table " \
+        'WHERE nsfw_level <= ? ORDER BY created_at DESC LIMIT 10',
+        current_user&.nsfw_level || 1
+      ]
     )
   end
 
   def forum_activity_rows
     discussion_posts = Discussion.order('created_at DESC').limit(10)
     forum_posts = Comment.where(source_type: 'Discussion').includes(:user).includes(:source).order('created_at DESC').limit(10)
-    preloader = ActiveRecord::Associations::Preloader.new
-    preloader.preload(forum_posts.select { |p| p.source_type == 'Discussion' }, source: [:board])
+    ActiveRecord::Associations::Preloader.new(
+      records: forum_posts.select { |p| p.source_type == 'Discussion' }, associations: { source: [:board] }
+    ).call
 
     forum_activity = discussion_posts + forum_posts
     forum_activity.sort_by(&:created_at).reverse!.first(10)
@@ -132,7 +136,7 @@ class PagesController < ApplicationController
 
     return submission_path(activity_id) if type == 'submission'
 
-    "/submissions/#{sub_id}##{activity_id}"
+    submission_path(sub_id, anchor: activity_id)
   end
 
   def challenge(type)

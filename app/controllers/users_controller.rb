@@ -33,7 +33,7 @@ class UsersController < ApplicationController
   def show
     @awards = Award.where('user_id = ? AND badge_id <> 1', @user.id).order('prestige DESC')
     @submissions = base_submissions.where(user_id: @user.id).order('submissions.created_at DESC').limit(10)
-    @ban = SiteBan.find_by("'#{Time.now.utc}' < expiration AND user_id = #{@user.id}")
+    @ban = SiteBan.find_by('expiration > ? AND user_id = ?', Time.now.utc.to_date, @user.id)
     @all_bans = SiteBan.where(user_id: @user.id)
     @house = @user.house_participations.where('join_date >=  ?',
                                               Time.now.utc.at_beginning_of_month.to_date).first&.house
@@ -74,7 +74,7 @@ class UsersController < ApplicationController
   def destroy
     @user = User.find(params[:id])
     unless @user.authenticate(params[:oldpassword])
-      @user.errors[:oldpassword][0] = 'Invalid password.'
+      @user.errors.add(:oldpassword, 'Invalid password.')
       render 'delete'
       return
     end
@@ -97,7 +97,7 @@ class UsersController < ApplicationController
     @followers = Follower.where(user: params[:id]).includes(:following)
 
     unless @user.authenticate(oldpassword)
-      @user.errors[:oldpassword][0] = 'Invalid password.'
+      @user.errors.add(:oldpassword, 'Invalid password.')
       rerender_user_edit
       return
     end

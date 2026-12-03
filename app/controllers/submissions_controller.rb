@@ -66,7 +66,7 @@ class SubmissionsController < ApplicationController
     respond_to do |format|
       if failure
         format.html { render :new }
-        format.json { render json: @submission.errors, status: :unprocessable_entity }
+        format.json { render json: @submission.errors, status: :unprocessable_content }
       elsif @submission.save
         # lock in time to account for lag time
         @submission.created_at = initial_date_time
@@ -108,7 +108,7 @@ class SubmissionsController < ApplicationController
         format.json { render :show, status: :created, location: @submission }
       else
         format.html { render :new }
-        format.json { render json: @submission.errors, status: :unprocessable_entity }
+        format.json { render json: @submission.errors, status: :unprocessable_content }
       end
     end
   end
@@ -172,7 +172,7 @@ class SubmissionsController < ApplicationController
         format.json { render :show, status: :ok, location: @submission }
       else
         format.html { render :edit }
-        format.json { render json: @submission.errors, status: :unprocessable_entity }
+        format.json { render json: @submission.errors, status: :unprocessable_content }
       end
     end
   end

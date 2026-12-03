@@ -10,10 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_07_24_073002) do
-
+ActiveRecord::Schema[8.1].define(version: 2023_07_24_073002) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
 
   create_table "awards", id: :serial, force: :cascade do |t|
     t.integer "badge_id"
@@ -49,8 +48,8 @@ ActiveRecord::Schema.define(version: 2023_07_24_073002) do
     t.string "title"
     t.integer "permission_level"
     t.string "alias"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["alias"], name: "index_boards_on_alias"
   end
 
@@ -99,8 +98,8 @@ ActiveRecord::Schema.define(version: 2023_07_24_073002) do
     t.integer "nsfw_level", null: false
     t.bigint "user_id"
     t.boolean "locked", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.bigint "board_id"
     t.boolean "pinned", default: false, null: false
     t.boolean "allow_anon", default: false
@@ -112,8 +111,8 @@ ActiveRecord::Schema.define(version: 2023_07_24_073002) do
   create_table "followers", force: :cascade do |t|
     t.bigint "user_id"
     t.bigint "following_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["following_id"], name: "index_followers_on_following_id"
     t.index ["user_id"], name: "index_followers_on_user_id"
   end
@@ -122,8 +121,8 @@ ActiveRecord::Schema.define(version: 2023_07_24_073002) do
     t.integer "house_id", null: false
     t.date "join_date", null: false
     t.integer "score", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.bigint "user_id"
     t.index ["user_id"], name: "index_house_participations_on_user_id"
   end
@@ -131,14 +130,14 @@ ActiveRecord::Schema.define(version: 2023_07_24_073002) do
   create_table "houses", force: :cascade do |t|
     t.text "house_name", null: false
     t.date "house_start", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "moderator_applications", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "time_zone", null: false
     t.text "active_hours", null: false
     t.text "why_mod", null: false
@@ -153,8 +152,8 @@ ActiveRecord::Schema.define(version: 2023_07_24_073002) do
     t.bigint "user_id"
     t.string "action", null: false
     t.string "reason"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "target_type"
     t.bigint "target_id"
     t.index ["target_type", "target_id"], name: "index_moderator_logs_on_target_type_and_target_id"
@@ -211,8 +210,8 @@ ActiveRecord::Schema.define(version: 2023_07_24_073002) do
     t.bigint "user_id"
     t.date "expiration", null: false
     t.string "reason", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_site_bans_on_user_id"
   end
 
@@ -244,8 +243,8 @@ ActiveRecord::Schema.define(version: 2023_07_24_073002) do
     t.bigint "user_id"
     t.string "title", null: false
     t.string "body", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_user_feedbacks_on_user_id"
   end
 

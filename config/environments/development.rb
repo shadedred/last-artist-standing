@@ -1,64 +1,36 @@
 # frozen_string_literal: true
 
 Rails.application.configure do
-  # Settings specified here will take precedence over those in config/application.rb.
+  # Formerly config/secrets.yml.
+  config.secret_key_base =
+    '446679dfd37d231ad48e0b0a5bf8ee74b8eb3ca9818fe2b0059bde32d4e39dcd2c2f3cc9a05798e121b4face44afabc1f5e608bd099e6cac477b96f55d985b77'
 
-  # In the development environment your application's code is reloaded on
-  # every request. This slows down response time but is perfect for development
-  # since you don't have to restart the web server when you make code changes.
-  config.cache_classes = false
-
-  # Do not eager load code on boot.
+  config.enable_reloading = true
   config.eager_load = false
-
-  # Show full error reports and disable caching.
-  config.consider_all_requests_local       = true
+  config.consider_all_requests_local = true
   config.action_controller.perform_caching = false
 
   if ENV['REDIRECT_MAIL'] == 'unix'
-    # This should be whatever host `rails server` is going to be bound to.
-    # For now, I'm going to go ahead and assume the default host.
     config.action_mailer.default_url_options =
       if ENV['DEVELOPMENT_TLS'].present?
         { protocol: 'https', host: "#{ENV['DEVELOPMENT_TLS']}:3001" }
       else
         { host: 'localhost:3000' }
       end
-
     config.action_mailer.delivery_method = :sendmail
-    # This flag will also register the development email interceptor,
-    # which will redirect all emails to the local Unix user.
   else
-    # Don't care if the mailer can't send.
     config.action_mailer.raise_delivery_errors = true
-    config.action_mailer.default_url_options = { host: 'las-staging.herokuapp.com' }
+    config.action_mailer.default_url_options = { host: ENV.fetch('MAILER_HOST', 'localhost:3000') }
   end
 
-  # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
-
-  # Raise an error on page load if there are pending migrations.
   config.active_record.migration_error = :page_load
 
-  # Debug mode disables concatenation and preprocessing of assets.
-  # This option may cause significant delays in view rendering with a large
-  # number of complex assets.
   config.assets.debug = true
-
-  # Asset digests allow you to set far-future HTTP expiration dates on all assets,
-  # yet still be able to expire them through the digest params.
   config.assets.digest = true
-
-  # Adds additional error checking when serving assets at runtime.
-  # Checks for improperly declared sprockets dependencies.
-  # Raises helpful error messages.
   config.assets.raise_runtime_errors = true
 
-  # Raises error for missing translations
-  # config.action_view.raise_on_missing_translations = true
-
-  # Whitelist for Cloud 9 development
-  config.web_console.whitelisted_ips = '174.82.225.107'
-
+  # Allow the web console from Docker's bridge network.
+  config.web_console.allowed_ips = %w[172.16.0.0/12 192.168.0.0/16]
   config.hosts << ENV['DEVELOPMENT_TLS'] if ENV['DEVELOPMENT_TLS'].present?
 end
