@@ -1,6 +1,22 @@
-require:
+inherit_from: .rubocop_todo.yml
+inherit_mode:
+  merge:
+    - Exclude
+
+plugins:
   - rubocop-rails
   - rubocop-rspec
+
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 4.0
+  Exclude:
+    - 'bin/**/*'
+    - 'db/schema.rb'
+    - 'vendor/**/*'
+    - 'tmp/**/*'
+    - 'node_modules/**/*'
 
 Layout/EmptyLinesAroundAttributeAccessor:
   Enabled: true
@@ -39,3 +55,8 @@ Style/HashTransformValues:
   Enabled: true
 Style/SlicingWithRange:
   Enabled: true
+
+# Integration specs describe user-facing flows, not a single class.
+RSpec/DescribeClass:
+  Exclude:
+    - 'spec/integration/**/*'

@@ -1,14 +1,14 @@
 name: Rails Tests
 
-on: [push]
+on: [push, pull_request]
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
 
     services:
       postgres:
-        image: postgres:12
+        image: postgres:19
         env:
           POSTGRES_PASSWORD: postgres
         options: >-
@@ -19,34 +19,41 @@ jobs:
         ports:
           - 5432:5432
 
-    steps:
-      - uses: actions/checkout@v1
+    env:
+      RAILS_ENV: test
+      CI: "1"
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/database_test
 
-      - name: Set up Ruby 2.6.5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system packages
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends imagemagick libpq-dev
+
+      - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 2.6.5
+          ruby-version: .ruby-version
+          bundler-cache: true
 
-      - name: Install App
-        env:
-          RAILS_ENV: test
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432
-        run: |
-          gem install bundler
-          bin/bundle install --jobs 4 --retry 3
-          bin/rake db:setup RAILS_ENV=test
+      - name: Set up database
+        run: bin/rails db:create db:schema:load
 
-      - name: Run Tests
-        env:
-          RAILS_ENV: test
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432
-        run: bin/rake test
+      - name: Run specs
+        run: bundle exec rspec
 
-      - name: Run Spec Tests
+      - name: Precompile assets (production)
         env:
-          RAILS_ENV: test
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432
-        run: bin/rspec spec/
+          RAILS_ENV: production
+          SECRET_KEY_BASE_DUMMY: "1"
+        run: bin/rails assets:precompile
 
       - name: Run Rubocop
-        run: bin/rubocop --fail-level C
+        run: bundle exec rubocop --fail-level C
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production image
+        run: docker build -t last-artist-standing .
